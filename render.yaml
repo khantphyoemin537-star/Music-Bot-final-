@@ -1,0 +1,44 @@
+# Render Blueprint. Secrets (sync: false) are entered in the Render dashboard, never committed.
+#
+# IMPORTANT - read docs/DEPLOYMENT.md before choosing a plan:
+#   * "free" web services spin down after 15 minutes without inbound HTTP traffic (a voice chat
+#     does not count as traffic), have 512 MB RAM and an ephemeral disk. Music will cut out.
+#     Treat "free" as a way to try the bot, not to run it.
+#   * "starter" (or higher) stays up and is the minimum I would use for real groups.
+services:
+  - type: web
+    name: telegram-music-bot
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: MONGO_URI
+        sync: false
+      - key: DB_NAME
+        value: music_bot
+      # Optional: encrypts assistant session strings in MongoDB (see .env.example for how to generate one)
+      - key: SESSION_ENCRYPTION_KEY
+        sync: false
+      - key: SPOTIFY_CLIENT_ID
+        sync: false
+      - key: SPOTIFY_CLIENT_SECRET
+        sync: false
+      - key: DEFAULT_AUDIO_QUALITY
+        value: high
+      - key: MAX_QUEUE_SIZE
+        value: "50"
+      # Voice chats one assistant may serve at once. Each stream runs an ffmpeg process;
+      # keep this low on small instances (512 MB).
+      - key: STREAM_LIMIT_PER_ASSISTANT
+        value: "2"
+      - key: LOG_LEVEL
+        value: INFO

@@ -1,0 +1,19 @@
+# Never bake secrets or local state into the image
+.env
+.env.*
+!.env.example
+*.session
+*.session-journal
+cookies.txt
+*.cookies
+
+# Not needed at runtime
+.git
+.gitignore
+__pycache__/
+*.pyc
+downloads/
+tests/
+docs/
+*.md
+!README.md

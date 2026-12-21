@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+*.session
+*.session-journal
+cookies.txt
+*.cookies
+__pycache__/
+*.pyc
+downloads/
+.venv/
+venv/

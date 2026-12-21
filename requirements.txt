@@ -1,0 +1,13 @@
+# Telegram (Kurigram is a maintained Pyrogram fork; it installs as the "pyrogram" package)
+kurigram
+tgcrypto
+# Voice chat streaming (2.x API: MediaStream / on_update). Lower bound kept from the original project; run scripts/verify_env.py after installing.
+py-tgcalls>=2.3.0
+# Storage / web
+motor
+aiohttp
+# Media
+yt-dlp
+# Config & security
+python-dotenv
+cryptography
